@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Station</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="stage">
+  <div class="instrument">
+
+    <div class="header">
+      <div class="eyebrow"><span class="dot"></span>WEATHER STATION</div>
+      <div class="clock" id="clock">--:--</div>
+    </div>
+
+    <div class="search-row">
+      <input id="cityInput" type="text" placeholder="Enter city name…" autocomplete="off" />
+      <button id="searchBtn">Read</button>
+    </div>
+    <div class="hint" id="hint"></div>
+
+    <div id="loadingBar" class="loading-bar hidden"><span></span></div>
+
+    <!-- EMPTY STATE -->
+    <div class="state-empty" id="emptyState">
+      <div class="glyph">◌</div>
+      <p>No station selected. Type a city above and press Read to take a measurement.</p>
+    </div>
+
+    <!-- FAULT STATE -->
+    <div class="state-fault hidden" id="faultState">
+      <div class="glyph">⚠</div>
+      <p id="faultMsg">Reading failed.</p>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result" class="hidden">
+      <div class="dial-wrap">
+        <svg class="dial-svg" viewBox="0 0 260 170">
+          <!-- arc track -->
+          <path d="M 20 150 A 110 110 0 0 1 240 150" fill="none" stroke="#DED6C4" stroke-width="10" stroke-linecap="round"/>
+          <!-- color zones -->
+          <path d="M 20 150 A 110 110 0 0 1 90 46" fill="none" stroke="#3E8E8A" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+          <path d="M 90 46 A 110 110 0 0 1 170 46" fill="none" stroke="#D8B24C" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+          <path d="M 170 46 A 110 110 0 0 1 240 150" fill="none" stroke="#C4715F" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+          <!-- ticks -->
+          <g stroke="#1B2130" stroke-width="1.5" opacity="0.35">
+            <line x1="130" y1="148" x2="130" y2="132" transform="rotate(-90 130 148)"/>
+            <line x1="130" y1="148" x2="130" y2="132" transform="rotate(-45 130 148)"/>
+            <line x1="130" y1="148" x2="130" y2="132" transform="rotate(0 130 148)"/>
+            <line x1="130" y1="148" x2="130" y2="132" transform="rotate(45 130 148)"/>
+            <line x1="130" y1="148" x2="130" y2="132" transform="rotate(90 130 148)"/>
+          </g>
+          <!-- needle -->
+          <g class="needle" id="needle">
+            <line x1="130" y1="148" x2="130" y2="58" stroke="#1B2130" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="130" cy="148" r="6" fill="#1B2130"/>
+          </g>
+          <text x="30" y="165" font-family="IBM Plex Mono" font-size="9" fill="#5B6270" letter-spacing="1">COLD</text>
+          <text x="200" y="165" font-family="IBM Plex Mono" font-size="9" fill="#5B6270" letter-spacing="1">HOT</text>
+        </svg>
+        <div class="temp-big"><span id="tempValue">--</span>°<span id="tempUnit">C</span></div>
+        <div class="city-name" id="cityName">—</div>
+        <div class="city-sub" id="cityCountry">—</div>
+      </div>
+
+      <div class="readouts">
+        <div class="readout">
+          <span class="icon" id="condIcon">—</span>
+          <div class="label">Condition</div>
+          <div class="value" id="condValue">—</div>
+        </div>
+        <div class="readout">
+          <span class="icon">💧</span>
+          <div class="label">Humidity</div>
+          <div class="value" id="humidValue">—</div>
+        </div>
+        <div class="readout">
+          <span class="icon">〰️</span>
+          <div class="label">Wind</div>
+          <div class="value" id="windValue">—</div>
+        </div>
+      </div>
+
+      <div class="footer-tick">
+        <span class="src">Open-Meteo</span>
+        <span id="lastReading">—</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
